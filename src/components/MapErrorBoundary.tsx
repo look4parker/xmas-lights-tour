@@ -32,8 +32,8 @@ export class MapErrorBoundary extends Component<Props, { failed: boolean }> {
   render() {
     if (this.state.failed) {
       return (
-        <div className="placeholder placeholder-map">
-          The map couldn't load right now. The directions links below still work.
+        <div className="map-frame map-placeholder">
+          The map couldn't load right now. The Directions buttons still work.
         </div>
       )
     }

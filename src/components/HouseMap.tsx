@@ -9,11 +9,13 @@ import {
 } from '@vis.gl/react-google-maps'
 import type { House } from '../houses'
 import { useGeolocation } from '../hooks/useGeolocation'
+import { CloseIcon, LocateIcon } from './icons'
 
 const MAP_ID = import.meta.env.VITE_GOOGLE_MAPS_MAP_ID || 'DEMO_MAP_ID'
 const USER_ZOOM = 15
 // Keeps pins off the map edge and gives a single house a sensible zoom.
 const BOUNDS_MARGIN_DEGREES = 0.005
+const LOCATION_BLUE = '#6FB7FF'
 
 function getBounds(houses: House[]): google.maps.LatLngBoundsLiteral {
   const lats = houses.map((house) => house.lat)
@@ -28,17 +30,19 @@ function getBounds(houses: House[]): google.maps.LatLngBoundsLiteral {
 
 interface MapViewProps {
   houses: House[]
-  selectedId: string | null
-  onSelect: (id: string | null) => void
+  selectedIndex: number
+  onSelect: (index: number) => void
 }
 
-function MapView({ houses, selectedId, onSelect }: MapViewProps) {
+function MapView({ houses, selectedIndex, onSelect }: MapViewProps) {
   const map = useMap()
   const location = useGeolocation()
   const { position, status, message } = location
   const userLatLng = useMemo(() => (position ? { lat: position.lat, lng: position.lng } : null), [position])
   const bounds = useMemo(() => (houses.length > 0 ? getBounds(houses) : undefined), [houses])
   const centeredOnUser = useRef(false)
+  // Starts at the initial stop so the first view shows every house rather than panning to stop 1.
+  const pannedIndex = useRef(selectedIndex)
 
   // Center once when location starts, then leave the map free to explore.
   useEffect(() => {
@@ -53,9 +57,11 @@ function MapView({ houses, selectedId, onSelect }: MapViewProps) {
   }, [map, userLatLng])
 
   useEffect(() => {
-    const house = houses.find((candidate) => candidate.id === selectedId)
-    if (map && house) map.panTo({ lat: house.lat, lng: house.lng })
-  }, [map, houses, selectedId])
+    if (!map || pannedIndex.current === selectedIndex) return
+    pannedIndex.current = selectedIndex
+    const house = houses[selectedIndex]
+    if (house) map.panTo({ lat: house.lat, lng: house.lng })
+  }, [map, houses, selectedIndex])
 
   function centerOnUser() {
     if (!map || !userLatLng) return
@@ -64,81 +70,81 @@ function MapView({ houses, selectedId, onSelect }: MapViewProps) {
   }
 
   return (
-    <>
-      <div className="map-toolbar">
+    <div className="map-frame">
+      <Map
+        mapId={MAP_ID}
+        colorScheme="DARK"
+        defaultBounds={bounds}
+        defaultCenter={bounds ? undefined : { lat: 39.8283, lng: -98.5795 }}
+        defaultZoom={bounds ? undefined : 4}
+        disableDefaultUI
+        zoomControl
+      >
+        {houses.map((house, index) => (
+          <AdvancedMarker
+            key={house.id}
+            position={{ lat: house.lat, lng: house.lng }}
+            anchorPoint={AdvancedMarkerAnchorPoint.CENTER}
+            title={`Stop ${index + 1}: ${house.name}`}
+            zIndex={index === selectedIndex ? 10 : 1}
+            onClick={() => onSelect(index)}
+          >
+            <span className={index === selectedIndex ? 'pin pin-current' : 'pin'}>{index + 1}</span>
+          </AdvancedMarker>
+        ))}
+
+        {position && userLatLng && (
+          <>
+            <Circle
+              center={userLatLng}
+              radius={position.accuracy}
+              clickable={false}
+              fillColor={LOCATION_BLUE}
+              fillOpacity={0.15}
+              strokeColor={LOCATION_BLUE}
+              strokeOpacity={0.4}
+              strokeWeight={1}
+            />
+            <AdvancedMarker
+              position={userLatLng}
+              anchorPoint={AdvancedMarkerAnchorPoint.CENTER}
+              title="You are here"
+              zIndex={20}
+            >
+              <span className="user-dot" />
+            </AdvancedMarker>
+          </>
+        )}
+      </Map>
+
+      <div className="map-controls">
         {status === 'active' ? (
           <>
-            <button type="button" className="button" onClick={centerOnUser}>
+            <button type="button" className="map-chip" onClick={centerOnUser}>
+              <LocateIcon size={14} />
               Center on me
             </button>
             {bounds && (
-              <button type="button" className="button button-quiet" onClick={() => map?.fitBounds(bounds)}>
-                Show all houses
+              <button type="button" className="map-chip" onClick={() => map?.fitBounds(bounds)}>
+                Show all
               </button>
             )}
-            <button type="button" className="button button-quiet" onClick={location.stop}>
-              Stop
+            <button type="button" className="map-chip map-chip-icon" aria-label="Stop showing my location" onClick={location.stop}>
+              <CloseIcon size={14} />
             </button>
           </>
         ) : (
-          <button type="button" className="button" onClick={location.start} disabled={status === 'locating'}>
-            {status === 'locating' ? 'Finding you…' : 'Show my location'}
+          <button type="button" className="map-chip" onClick={location.start} disabled={status === 'locating'}>
+            <LocateIcon size={14} />
+            {status === 'locating' ? 'Finding you…' : 'My location'}
           </button>
         )}
-        <p className="map-status" role="status">
-          {message ?? (status === 'active' ? 'Your location stays on your phone.' : '')}
-        </p>
       </div>
 
-      <div className="map-frame">
-        <Map
-          mapId={MAP_ID}
-          colorScheme="DARK"
-          defaultBounds={bounds}
-          defaultCenter={bounds ? undefined : { lat: 39.8283, lng: -98.5795 }}
-          defaultZoom={bounds ? undefined : 4}
-          mapTypeControl={false}
-          streetViewControl={false}
-          onClick={() => onSelect(null)}
-        >
-          {houses.map((house, index) => (
-            <AdvancedMarker
-              key={house.id}
-              position={{ lat: house.lat, lng: house.lng }}
-              anchorPoint={AdvancedMarkerAnchorPoint.CENTER}
-              title={`Stop ${index + 1}: ${house.name}`}
-              zIndex={house.id === selectedId ? 10 : 1}
-              onClick={() => onSelect(house.id)}
-            >
-              <span className={house.id === selectedId ? 'pin pin-selected' : 'pin'}>{index + 1}</span>
-            </AdvancedMarker>
-          ))}
-
-          {position && userLatLng && (
-            <>
-              <Circle
-                center={userLatLng}
-                radius={position.accuracy}
-                clickable={false}
-                fillColor="#4da3ff"
-                fillOpacity={0.15}
-                strokeColor="#4da3ff"
-                strokeOpacity={0.4}
-                strokeWeight={1}
-              />
-              <AdvancedMarker
-                position={userLatLng}
-                anchorPoint={AdvancedMarkerAnchorPoint.CENTER}
-                title="You are here"
-                zIndex={20}
-              >
-                <span className="user-dot" />
-              </AdvancedMarker>
-            </>
-          )}
-        </Map>
-      </div>
-    </>
+      <p className="map-status" role="status" hidden={!message}>
+        {message}
+      </p>
+    </div>
   )
 }
 
