@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import { content } from '../content'
 import { directionsUrl, type House } from '../houses'
 import { DirectionsIcon } from './icons'
@@ -11,8 +12,21 @@ interface StopListProps {
 
 // Desktop layout: every stop in a list beside the map, with the selected one expanded.
 export function StopList({ houses, index, onSelect }: StopListProps) {
+  const list = useRef<HTMLElement>(null)
+
+  // Keep the selected stop visible when it is chosen from the map, without scrolling the page.
+  useEffect(() => {
+    const container = list.current
+    const row = container?.querySelector<HTMLElement>('.stop-row-open')
+    if (!container || !row) return
+    const top = row.offsetTop - container.offsetTop
+    if (top < container.scrollTop || top + row.offsetHeight > container.scrollTop + container.clientHeight) {
+      container.scrollTo({ top: top - 48 })
+    }
+  }, [index])
+
   return (
-    <section className="stop-list" aria-labelledby="stops-heading">
+    <section ref={list} className="stop-list" aria-labelledby="stops-heading">
       <div className="stop-list-header">
         <h2 id="stops-heading" className="eyebrow">
           {houses.length} stops

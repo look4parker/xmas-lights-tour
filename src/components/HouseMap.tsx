@@ -13,6 +13,8 @@ import { CloseIcon, LocateIcon } from './icons'
 
 const MAP_ID = import.meta.env.VITE_GOOGLE_MAPS_MAP_ID || 'DEMO_MAP_ID'
 const USER_ZOOM = 15
+// When a stop is chosen, zoom in at least this far so neighbouring pins separate.
+const STOP_ZOOM = 13
 // Keeps pins off the map edge and gives a single house a sensible zoom.
 const BOUNDS_MARGIN_DEGREES = 0.005
 const LOCATION_BLUE = '#6FB7FF'
@@ -60,7 +62,9 @@ function MapView({ houses, selectedIndex, onSelect }: MapViewProps) {
     if (!map || pannedIndex.current === selectedIndex) return
     pannedIndex.current = selectedIndex
     const house = houses[selectedIndex]
-    if (house) map.panTo({ lat: house.lat, lng: house.lng })
+    if (!house) return
+    map.panTo({ lat: house.lat, lng: house.lng })
+    if ((map.getZoom() ?? 0) < STOP_ZOOM) map.setZoom(STOP_ZOOM)
   }, [map, houses, selectedIndex])
 
   function centerOnUser() {

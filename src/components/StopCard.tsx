@@ -4,6 +4,8 @@ import { ChevronLeftIcon, ChevronRightIcon, DirectionsIcon } from './icons'
 import { StopTags } from './StopTags'
 
 const SWIPE_DISTANCE = 50
+// Beyond this many stops the dots no longer fit, so a progress bar is shown instead.
+const MAX_DOTS = 12
 
 interface StopCardProps {
   houses: House[]
@@ -44,14 +46,20 @@ export function StopCard({ houses, index, onChange }: StopCardProps) {
           <span className="eyebrow" aria-live="polite">
             Stop {index + 1} of {count}
           </span>
-          <div className="dots" aria-hidden="true">
-            {houses.map((candidate, dotIndex) => (
-              <span
-                key={candidate.id}
-                className={dotIndex === index ? 'dot dot-current' : dotIndex < index ? 'dot dot-past' : 'dot'}
-              />
-            ))}
-          </div>
+          {count <= MAX_DOTS ? (
+            <div className="dots" aria-hidden="true">
+              {houses.map((candidate, dotIndex) => (
+                <span
+                  key={candidate.id}
+                  className={dotIndex === index ? 'dot dot-current' : dotIndex < index ? 'dot dot-past' : 'dot'}
+                />
+              ))}
+            </div>
+          ) : (
+            <div className="progress" aria-hidden="true">
+              <span className="progress-fill" style={{ width: `${((index + 1) / count) * 100}%` }} />
+            </div>
+          )}
         </div>
         <button type="button" className="icon-button" aria-label="Next stop" onClick={() => go(1)}>
           <ChevronRightIcon />

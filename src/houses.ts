@@ -4,15 +4,18 @@ export interface House {
   id: string
   name: string
   address: string
+  /** The newspaper's area grouping, such as "Midlothian". */
+  area?: string
   lat: number
   lng: number
-  lights: number
   /** Synced to music. Shown as a "Light show" tag. */
   music: boolean
+  /** Optional details. Each tag shows only when its value is known. */
+  lights?: number
   /** When the display is listed as lit, such as "Dec 1 – Jan 5". */
-  dates: string
+  dates?: string
   /** Nightly hours, such as "5–11 pm". */
-  hours: string
+  hours?: string
 }
 
 // The annotation makes `npm run build` fail on a malformed entry instead of deploying a broken map.

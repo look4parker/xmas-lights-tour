@@ -16,7 +16,7 @@ The site runs without a key, but shows a placeholder in place of the map.
 
 ## Update the content
 
-- **Houses:** edit `src/data/houses.json`. Stops are numbered in file order. Each stop has a light count, `music` (shown as a Light show tag), and the listed dates and hours. To get coordinates, right-click a spot in Google Maps and click the numbers at the top of the menu to copy them.
+- **Houses:** edit `src/data/houses.json`. Stops are numbered in file order. Each stop has `music` (shown as a Light show tag) and can optionally list `lights`, `dates` and `hours`, which show as tags when present. To get coordinates, right-click a spot in Google Maps and click the numbers at the top of the menu to copy them.
 - **Title, note and headings:** edit `src/content.ts`.
 - **Playlist:** set `spotifyPlaylistId` in `src/content.ts`. The playlist must be public.
 

@@ -506,6 +506,21 @@ button {
   background: var(--gold);
 }
 
+.progress {
+  width: 120px;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.progress-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--gold);
+}
+
 .stop-heading {
   display: flex;
   flex-direction: column;
@@ -529,6 +544,7 @@ button {
 .stop-list {
   grid-area: list;
   display: none;
+  min-height: 0;
   flex-direction: column;
   gap: 2px;
   padding: 10px;
@@ -540,10 +556,16 @@ button {
 }
 
 .stop-list-header {
+  position: sticky;
+  top: -10px;
+  z-index: 1;
+  margin: -10px -10px 0;
+  padding: 16px 18px 8px;
+  border-radius: 22px 22px 0 0;
+  background: var(--pine-600);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 6px 8px 8px;
 }
 
 .stop-list-header .eyebrow {
@@ -791,7 +813,8 @@ button {
       'header playlist'
       'list map'
       'footer footer';
-    grid-template-rows: auto minmax(600px, auto) auto;
+    /* A fixed row height lets a long stop list scroll instead of stretching the map. */
+    grid-template-rows: auto clamp(600px, calc(100dvh - 220px), 880px) auto;
     gap: 20px;
     max-width: 1240px;
     min-height: 0;
