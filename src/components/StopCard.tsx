@@ -1,6 +1,8 @@
 import { useRef } from 'react'
-import { directionsUrl, type House } from '../houses'
-import { ChevronLeftIcon, ChevronRightIcon, DirectionsIcon } from './icons'
+import type { House } from '../houses'
+import type { NavApp } from '../navigation'
+import { DirectionsButton, NavAppNote } from './DirectionsButton'
+import { ChevronLeftIcon, ChevronRightIcon } from './icons'
 import { StopTags } from './StopTags'
 
 const SWIPE_DISTANCE = 50
@@ -11,10 +13,12 @@ interface StopCardProps {
   houses: House[]
   index: number
   onChange: (index: number) => void
+  navApp: NavApp | null
+  onChooseApp: (house: House) => void
 }
 
 // Phone layout: one stop at a time, with arrows and swipe to move through the tour.
-export function StopCard({ houses, index, onChange }: StopCardProps) {
+export function StopCard({ houses, index, onChange, navApp, onChooseApp }: StopCardProps) {
   const touchStartX = useRef<number | null>(null)
   const house = houses[index]
   const count = houses.length
@@ -74,15 +78,9 @@ export function StopCard({ houses, index, onChange }: StopCardProps) {
       <StopTags house={house} />
 
       <div className="stop-actions">
-        <a className="button-primary" href={directionsUrl(house)} target="_blank" rel="noreferrer">
-          <DirectionsIcon size={18} />
-          Directions
-        </a>
-        <button type="button" className="button-secondary" onClick={() => go(1)}>
-          Next
-          <ChevronRightIcon size={16} />
-        </button>
+        <DirectionsButton house={house} navApp={navApp} onChooseApp={onChooseApp} />
       </div>
+      <NavAppNote house={house} navApp={navApp} onChooseApp={onChooseApp} />
     </section>
   )
 }

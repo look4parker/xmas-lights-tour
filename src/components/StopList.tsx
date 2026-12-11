@@ -1,17 +1,20 @@
 import { useEffect, useRef } from 'react'
 import { content } from '../content'
-import { directionsUrl, type House } from '../houses'
-import { DirectionsIcon } from './icons'
+import type { House } from '../houses'
+import type { NavApp } from '../navigation'
+import { DirectionsButton, NavAppNote } from './DirectionsButton'
 import { StopTags } from './StopTags'
 
 interface StopListProps {
   houses: House[]
   index: number
   onSelect: (index: number) => void
+  navApp: NavApp | null
+  onChooseApp: (house: House) => void
 }
 
 // Desktop layout: every stop in a list beside the map, with the selected one expanded.
-export function StopList({ houses, index, onSelect }: StopListProps) {
+export function StopList({ houses, index, onSelect, navApp, onChooseApp }: StopListProps) {
   const list = useRef<HTMLElement>(null)
 
   // Keep the selected stop visible when it is chosen from the map, without scrolling the page.
@@ -51,10 +54,10 @@ export function StopList({ houses, index, onSelect }: StopListProps) {
                 <div className="stop-row-details">
                   <p className="stop-address">{house.address}</p>
                   <StopTags house={house} />
-                  <a className="button-primary button-compact" href={directionsUrl(house)} target="_blank" rel="noreferrer">
-                    <DirectionsIcon size={16} />
-                    Directions
-                  </a>
+                  <div className="stop-row-actions">
+                    <DirectionsButton house={house} navApp={navApp} onChooseApp={onChooseApp} compact />
+                    <NavAppNote house={house} navApp={navApp} onChooseApp={onChooseApp} />
+                  </div>
                 </div>
               )}
             </li>

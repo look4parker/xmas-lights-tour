@@ -1,4 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect x="12" y="2" width="8" height="7" rx="2" fill="#3f6b52" />
-  <path d="M16 8c6 4 9 9 9 13a9 9 0 0 1-18 0c0-4 3-9 9-13Z" fill="#ffc861" />
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="62%" r="50%">
+      <stop offset="0" stop-color="#ff5a5f" stop-opacity="0.55" />
+      <stop offset="1" stop-color="#ff5a5f" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="bulb" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff8a8d" />
+      <stop offset="1" stop-color="#e5484d" />
+    </linearGradient>
+  </defs>
+  <!-- Dark pine tile, matching the site background -->
+  <rect width="32" height="32" rx="7" fill="#0f2a1e" />
+  <!-- Light-string wire -->
+  <path d="M-1 6.5 Q 8 11 16 6.8 T 33 6.5" fill="none" stroke="#5e8c72" stroke-width="1.6" stroke-linecap="round" />
+  <!-- Glow -->
+  <circle cx="16" cy="19.5" r="12" fill="url(#glow)" />
+  <!-- Socket -->
+  <rect x="12.6" y="6.4" width="6.8" height="5.6" rx="1.4" fill="#ffc857" />
+  <rect x="12.6" y="8.6" width="6.8" height="1" fill="#c9962e" />
+  <!-- C9 bulb -->
+  <path d="M16 11.2c4.6 2.8 6.6 6.9 6.6 10.2a6.6 6.6 0 0 1-13.2 0c0-3.3 2-7.4 6.6-10.2Z" fill="url(#bulb)" />
+  <!-- Highlight -->
+  <path d="M13.2 19.6c0-2 1-3.9 2.4-5.4" fill="none" stroke="#fff7e6" stroke-opacity="0.75" stroke-width="1.4" stroke-linecap="round" />
 </svg>

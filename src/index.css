@@ -405,6 +405,7 @@ button {
 
 .button-primary {
   flex: 1;
+  border: 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -433,18 +434,27 @@ button {
   font-size: 0.9375rem;
 }
 
-.button-secondary {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  min-height: 52px;
-  padding: 0 16px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 16px;
-  background: transparent;
-  color: var(--cream);
-  font-size: 0.9375rem;
+.nav-note {
+  color: var(--text-soft);
+  font-size: 0.8125rem;
+  text-align: center;
+}
+
+.nav-change {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--gold);
   font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.stop-row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
 }
 
 .icon-button {
@@ -730,8 +740,8 @@ button {
   text-align: center;
 }
 
-/* The note: a bottom sheet on phones, a centered card on desktop. */
-.note {
+/* Sheets (the note and the directions menu): a bottom sheet on phones, a centered card on desktop. */
+.sheet {
   width: 100%;
   max-width: 100%;
   max-height: 90dvh;
@@ -742,11 +752,11 @@ button {
   color: var(--paper-ink);
 }
 
-.note::backdrop {
+.sheet::backdrop {
   background: rgba(4, 12, 8, 0.6);
 }
 
-.note-body {
+.sheet-body {
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -757,20 +767,20 @@ button {
   line-height: 1.5;
 }
 
-.note-header {
+.sheet-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
 
-.note-heading {
+.sheet-heading {
   color: var(--berry);
   font-family: var(--display);
   font-size: 1.5rem;
   font-weight: 700;
 }
 
-.note-close {
+.sheet-close {
   display: grid;
   place-items: center;
   width: 44px;
@@ -781,7 +791,7 @@ button {
   color: var(--paper-ink);
 }
 
-.note-close:focus-visible {
+.sheet-close:focus-visible {
   outline-color: var(--berry);
 }
 
@@ -791,6 +801,83 @@ button {
   font-family: var(--display);
   font-size: 1.0625rem;
   font-style: italic;
+}
+
+/* Directions menu */
+.nav-destination {
+  margin-top: -6px;
+  color: rgba(43, 33, 24, 0.75);
+  font-weight: 600;
+}
+
+.nav-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 60px;
+  padding: 10px 14px;
+  border: 1px solid var(--paper-chip);
+  border-radius: 16px;
+  background: #fff;
+  color: var(--paper-ink);
+  text-decoration: none;
+}
+
+.nav-option:hover {
+  border-color: var(--gold);
+  color: var(--paper-ink);
+}
+
+.nav-option:focus-visible {
+  outline-color: var(--berry);
+}
+
+.nav-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  color: var(--cream-bright);
+  font-weight: 800;
+}
+
+.nav-icon-google {
+  background: var(--pine-ink);
+}
+
+.nav-icon-apple {
+  background: var(--paper-ink);
+}
+
+.nav-icon-waze {
+  background: #2f7fbf;
+}
+
+.nav-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.nav-label {
+  font-weight: 800;
+}
+
+.nav-hint,
+.nav-footnote {
+  color: rgba(43, 33, 24, 0.7);
+  font-size: 0.8125rem;
 }
 
 /* Desktop */
@@ -896,19 +983,19 @@ button {
     font-size: 0.9375rem;
   }
 
-  .note {
+  .sheet {
     width: min(520px, calc(100% - 48px));
     margin: auto;
   }
 
-  .note-body {
+  .sheet-body {
     padding: 28px;
     border-radius: 24px;
     font-size: 1rem;
     line-height: 1.55;
   }
 
-  .note-heading {
+  .sheet-heading {
     font-size: 1.75rem;
   }
 
