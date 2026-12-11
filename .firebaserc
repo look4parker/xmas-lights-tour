@@ -1,5 +1,17 @@
 {
   "projects": {
     "default": "xmas-lights-tour"
+  },
+  "targets": {
+    "xmas-lights-tour": {
+      "hosting": {
+        "main": [
+          "parker-tacky-lights"
+        ],
+        "legacy": [
+          "xmas-lights-tour"
+        ]
+      }
+    }
   }
 }

@@ -25,7 +25,7 @@ Pushing to `main` deploys the changes.
 ## Google Maps setup
 
 1. In a Google Cloud project with billing enabled, enable the **Maps JavaScript API**.
-2. Create an API key. Restrict it to the Maps JavaScript API and to your site's addresses: `https://<project-id>.web.app/*`, `https://<project-id>.firebaseapp.com/*` and `http://localhost:5173/*`.
+2. Create an API key. Restrict it to the Maps JavaScript API and to your site's addresses: `https://parker-tacky-lights.web.app/*`, `https://parker-tacky-lights.firebaseapp.com/*` and `http://localhost:5173/*`.
 3. Set `VITE_GOOGLE_MAPS_API_KEY` in `.env.local` and as a GitHub Actions repository secret. Redeploy after changing the secret, because the value is built into the site.
 
 ## Deploy
@@ -41,4 +41,4 @@ Pushing to `main` deploys the changes.
    - Build script: **yes**, `npm ci && npm run build`
    - Deploy to the live channel on merge: **yes**, branch `main`
 
-3. Push to `main`. The site is published at `https://<project-id>.web.app`.
+3. Push to `main`. The site is published at `https://parker-tacky-lights.web.app`. The old `xmas-lights-tour.web.app` address redirects there; both sites are set up in `firebase.json` and `.firebaserc`.

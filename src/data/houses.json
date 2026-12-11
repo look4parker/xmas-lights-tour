@@ -106,12 +106,15 @@
   },
   {
     "id": "3924-robins-ridge-drive",
-    "name": "Robins Ridge Drive",
+    "name": "Tinsley Family Christmas Show",
     "address": "3924 Robins Ridge Drive, Moseley, VA 23120",
     "area": "Moseley",
     "lat": 37.45163,
     "lng": -77.752907,
-    "music": false
+    "music": true,
+    "lights": 70000,
+    "dates": "Nov 26 – Jan 7",
+    "hours": "5:30–10:30 pm"
   },
   {
     "id": "17201-silver-maple-terrace",
@@ -124,12 +127,15 @@
   },
   {
     "id": "13174-hampton-meadows-terrace",
-    "name": "Hampton Meadows Terrace",
+    "name": "Gnome for the Holidays",
     "address": "13174 Hampton Meadows Terrace, Chesterfield, VA 23832",
     "area": "Chesterfield",
     "lat": 37.393905,
     "lng": -77.711506,
-    "music": false
+    "music": false,
+    "lights": 5000,
+    "dates": "Nov 28 – Jan 2",
+    "hours": "5–11 pm"
   },
   {
     "id": "15640-hampton-park-drive",
@@ -142,21 +148,27 @@
   },
   {
     "id": "9312-lavenham-court",
-    "name": "Lavenham Court",
+    "name": "Galactic Glow: A Holiday Spectacle",
     "address": "9312 Lavenham Court, Midlothian, VA 23112",
     "area": "Midlothian",
     "lat": 37.377232,
     "lng": -77.664627,
-    "music": false
+    "music": true,
+    "lights": 12000,
+    "dates": "Nov 24 – Jan 1",
+    "hours": "5:30–10:30 pm"
   },
   {
     "id": "13813-orchid-drive",
-    "name": "Orchid Drive",
+    "name": "Just a Little Tacky",
     "address": "13813 Orchid Drive, Chesterfield, VA 23832",
     "area": "Chesterfield",
     "lat": 37.369523,
     "lng": -77.666141,
-    "music": false
+    "music": false,
+    "lights": 10000,
+    "dates": "Nov 24 – Dec 31",
+    "hours": "5–10:30 pm"
   },
   {
     "id": "15237-willow-hill-lane",
@@ -169,21 +181,27 @@
   },
   {
     "id": "10340-n-donegal-road",
-    "name": "N. Donegal Road",
+    "name": "Clark Griswold Inspired",
     "address": "10340 N. Donegal Road, Chesterfield, VA 23832",
     "area": "Chesterfield",
     "lat": 37.367499,
     "lng": -77.639424,
-    "music": false
+    "music": false,
+    "lights": 40000,
+    "dates": "Nov 27 – Dec 31",
+    "hours": "5:30–10:30 pm"
   },
   {
     "id": "12630-spring-run-road",
-    "name": "12630 Spring Run Road",
+    "name": "Spring Run Christmas Lights",
     "address": "12630 Spring Run Road, Chesterfield, VA 23832",
     "area": "Chesterfield",
     "lat": 37.380701,
     "lng": -77.623862,
-    "music": false
+    "music": false,
+    "lights": 242000,
+    "dates": "Nov 26 – Dec 31",
+    "hours": "5:30–9:30 pm"
   },
   {
     "id": "8518-erika-hill-drive",
@@ -319,12 +337,15 @@
   },
   {
     "id": "5143-centralia-road",
-    "name": "Centralia Road",
+    "name": "Twinkly Blinkly",
     "address": "5143 Centralia Road, Richmond, VA 23237",
     "area": "Chesterfield",
     "lat": 37.378385,
     "lng": -77.471674,
-    "music": false
+    "music": false,
+    "lights": 5000,
+    "dates": "Nov 22 – Dec 31",
+    "hours": "5:30–11 pm"
   },
   {
     "id": "7703-strath-road",
@@ -337,12 +358,15 @@
   },
   {
     "id": "8201-hunters-meadow-drive",
-    "name": "Hunters Meadow Drive",
+    "name": "The Branch House",
     "address": "8201 Hunters Meadow Drive, Henrico, VA 23231",
     "area": "Varina",
     "lat": 37.441077,
     "lng": -77.269175,
-    "music": false
+    "music": true,
+    "lights": 49000,
+    "dates": "Dec 1 – Jan 3",
+    "hours": "5–10 pm"
   },
   {
     "id": "7267-marimel-lane",
@@ -360,7 +384,10 @@
     "area": "Mechanicsville/Highland Springs",
     "lat": 37.608961,
     "lng": -77.301006,
-    "music": false
+    "music": true,
+    "lights": 52500,
+    "dates": "Nov 28 – Dec 30",
+    "hours": "5:30–10 pm"
   },
   {
     "id": "4233-spring-run-road",
@@ -382,21 +409,27 @@
   },
   {
     "id": "8221-angela-nicole-lane",
-    "name": "Angela Nicole Lane",
+    "name": "Christmas on Angela Nicole",
     "address": "8221 Angela Nicole Lane, Mechanicsville, VA 23111",
     "area": "Mechanicsville/Highland Springs",
     "lat": 37.632635,
     "lng": -77.332188,
-    "music": false
+    "music": false,
+    "lights": 40000,
+    "dates": "Nov 27 – Jan 3",
+    "hours": "5:30–11:30 pm"
   },
   {
     "id": "8265-soft-wind-court",
-    "name": "Soft Wind Court",
+    "name": "Winter Wonderland",
     "address": "8265 Soft Wind Court, Mechanicsville, VA 23111",
     "area": "Mechanicsville/Highland Springs",
     "lat": 37.630755,
     "lng": -77.348007,
-    "music": false
+    "music": false,
+    "lights": 30000,
+    "dates": "Nov 26 – Jan 1",
+    "hours": "5–11 pm"
   },
   {
     "id": "7992-darva-glen",
@@ -409,12 +442,15 @@
   },
   {
     "id": "7304-hunterbrook-drive",
-    "name": "Hunterbrook Drive",
+    "name": "McCormick Christmas House",
     "address": "7304 Hunterbrook Drive, Mechanicsville, VA 23111",
     "area": "Mechanicsville/Highland Springs",
     "lat": 37.605696,
     "lng": -77.349653,
-    "music": false
+    "music": false,
+    "lights": 20000,
+    "dates": "Nov 29 – Jan 2",
+    "hours": "5–11 pm"
   },
   {
     "id": "7024-hanna-drive",
@@ -436,12 +472,15 @@
   },
   {
     "id": "7396-kelshire-trace",
-    "name": "Kelshire Trace",
+    "name": "Hadley's Winterland",
     "address": "7396 Kelshire Trace, Mechanicsville, VA 23111",
     "area": "Mechanicsville/Highland Springs",
     "lat": 37.610417,
     "lng": -77.39788,
-    "music": false
+    "music": true,
+    "lights": 155000,
+    "dates": "Nov 22 – Dec 31",
+    "hours": "5–10 pm"
   },
   {
     "id": "403-azalea-ave",
@@ -679,12 +718,15 @@
   },
   {
     "id": "9410-apple-blossom-drive",
-    "name": "Apple Blossom Drive",
+    "name": "Lights On Apple Blossom",
     "address": "9410 Apple Blossom Drive, Mechanicsville, VA 23116",
     "area": "Mechanicsville/Highland Springs",
     "lat": 37.690507,
     "lng": -77.433468,
-    "music": false
+    "music": true,
+    "lights": 140000,
+    "dates": "Nov 28 – Jan 3",
+    "hours": "5–11 pm"
   },
   {
     "id": "10256-radford-mill-terrace",
@@ -697,12 +739,15 @@
   },
   {
     "id": "8602-anderson-court",
-    "name": "Anderson Court",
+    "name": "The Cassicks Drive Thru Delight",
     "address": "8602 Anderson Court, Mechanicsville, VA 23116",
     "area": "Mechanicsville/Highland Springs",
     "lat": 37.701153,
     "lng": -77.398529,
-    "music": false
+    "music": true,
+    "lights": 85000,
+    "dates": "Nov 23 – Jan 1",
+    "hours": "5:30 pm–12 am"
   },
   {
     "id": "11212-egypt-road",
@@ -715,12 +760,15 @@
   },
   {
     "id": "13404-dyson-trail-circle",
-    "name": "Dyson Trail Circle",
+    "name": "Providence Christmas Light Show",
     "address": "13404 Dyson Trail Circle, Ashland, VA 23005",
     "area": "Ashland",
     "lat": 37.763374,
     "lng": -77.446034,
-    "music": false
+    "music": true,
+    "lights": 60000,
+    "dates": "Nov 25 – Jan 1",
+    "hours": "5:30–11 pm"
   },
   {
     "id": "10356-spencer-trail-place",
@@ -742,29 +790,38 @@
   },
   {
     "id": "12637-verdon-road",
-    "name": "12637 Verdon Road",
+    "name": "Snowflake Houses",
     "address": "12637 Verdon Road, Doswell, VA 23047",
     "area": "Caroline/Doswell",
     "lat": 37.900042,
     "lng": -77.538572,
-    "music": false
+    "music": false,
+    "lights": 60000,
+    "dates": "Nov 27 – Jan 1",
+    "hours": "5–8 pm"
   },
   {
     "id": "23191-belmont-boulevard",
-    "name": "Belmont Boulevard",
+    "name": "Ross Christmas Joy",
     "address": "23191 Belmont Boulevard, Ruther Glen, VA 22546",
     "area": "Caroline/Doswell",
     "lat": 37.946031,
     "lng": -77.457817,
-    "music": false
+    "music": false,
+    "lights": 15000,
+    "dates": "Nov 28 – Dec 26",
+    "hours": "5:30–11 pm"
   },
   {
     "id": "5002-pine-tree-drive",
-    "name": "Pine Tree Drive",
+    "name": "Christmas on Pine Tree",
     "address": "5002 Pine Tree Drive, Ruther Glen, VA 22546",
     "area": "Caroline/Doswell",
     "lat": 38.033441,
     "lng": -77.518448,
-    "music": false
+    "music": false,
+    "lights": 50000,
+    "dates": "Nov 30 – Jan 1",
+    "hours": "5–10:30 pm"
   }
 ]

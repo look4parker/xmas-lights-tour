@@ -21,3 +21,5 @@ jobs:
           repoToken: ${{ secrets.GITHUB_TOKEN }}
           firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_XMAS_LIGHTS_TOUR }}
           projectId: xmas-lights-tour
+          # Previews go to the main site only, not the redirecting old address.
+          target: main
