@@ -16,8 +16,8 @@ export function navigationUrl(app: NavApp, house: House): string {
     case 'apple':
       return `https://maps.apple.com/?daddr=${encodeURIComponent(house.address)}&dirflg=d`
     case 'waze':
-      // Waze matches coordinates more reliably than addresses, and every stop's pin is exact.
-      return `https://waze.com/ul?ll=${house.lat},${house.lng}&navigate=yes`
+      // The address, rather than the pin, so visitors can see where they are headed.
+      return `https://waze.com/ul?q=${encodeURIComponent(house.address)}&navigate=yes`
   }
 }
 

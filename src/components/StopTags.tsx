@@ -18,3 +18,15 @@ export function StopTags({ house }: { house: House }) {
     </div>
   )
 }
+
+/** The same details as one short line, for the compact card on the full-screen map. */
+export function stopDetails(house: House): string {
+  return [
+    house.lights !== undefined && formatLights(house.lights),
+    house.hours,
+    house.dates,
+    house.music && 'Light show',
+  ]
+    .filter(Boolean)
+    .join(' · ')
+}

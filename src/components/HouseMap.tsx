@@ -4,12 +4,14 @@ import {
   AdvancedMarkerAnchorPoint,
   APIProvider,
   Circle,
+  ControlPosition,
   Map,
   useMap,
 } from '@vis.gl/react-google-maps'
 import type { House } from '../houses'
 import { useGeolocation } from '../hooks/useGeolocation'
-import { CloseIcon, LocateIcon } from './icons'
+import { content } from '../content'
+import { CloseIcon, CollapseIcon, ExpandIcon, LocateIcon } from './icons'
 
 const MAP_ID = import.meta.env.VITE_GOOGLE_MAPS_MAP_ID || 'DEMO_MAP_ID'
 const USER_ZOOM = 15
@@ -34,9 +36,12 @@ interface MapViewProps {
   houses: House[]
   selectedIndex: number
   onSelect: (index: number) => void
+  /** Phones only: the map fills the screen. */
+  expanded: boolean
+  onExpandedChange: (expanded: boolean) => void
 }
 
-function MapView({ houses, selectedIndex, onSelect }: MapViewProps) {
+function MapView({ houses, selectedIndex, onSelect, expanded, onExpandedChange }: MapViewProps) {
   const map = useMap()
   const location = useGeolocation()
   const { position, status, message } = location
@@ -83,6 +88,8 @@ function MapView({ houses, selectedIndex, onSelect }: MapViewProps) {
         defaultZoom={bounds ? undefined : 4}
         disableDefaultUI
         zoomControl
+        // Mid-right keeps the zoom buttons clear of the Expand button and of the stop card on the full-screen map.
+        zoomControlOptions={{ position: ControlPosition.RIGHT_CENTER }}
       >
         {houses.map((house, index) => (
           <AdvancedMarker
@@ -120,6 +127,18 @@ function MapView({ houses, selectedIndex, onSelect }: MapViewProps) {
           </>
         )}
       </Map>
+
+      {expanded ? (
+        <button type="button" className="map-chip map-back" onClick={() => onExpandedChange(false)}>
+          <CollapseIcon size={14} />
+          {content.backToList}
+        </button>
+      ) : (
+        <button type="button" className="map-chip map-expand" onClick={() => onExpandedChange(true)}>
+          <ExpandIcon size={14} />
+          Expand
+        </button>
+      )}
 
       <div className="map-controls">
         {status === 'active' ? (

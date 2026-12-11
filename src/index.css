@@ -169,11 +169,12 @@ button {
   grid-template-areas:
     'header'
     'map'
-    'card'
-    'playlist';
-  grid-template-rows: auto minmax(220px, 1fr) auto auto;
+    'list';
+  /* A medium map, then the stop list fills the rest of the screen and scrolls on its own. */
+  grid-template-rows: auto clamp(220px, 36dvh, 340px) minmax(0, 1fr);
   gap: 12px;
-  min-height: calc(100dvh - 34px);
+  height: calc(100dvh - 34px);
+  min-height: 520px;
   padding: 4px 16px 0;
 }
 
@@ -213,27 +214,21 @@ button {
   line-height: 1.35;
 }
 
-.note-link {
-  display: none;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--gold);
-  font-weight: 700;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+.play-button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 999px;
+  background: #1ed760;
+  color: #06140d;
+  box-shadow: 0 0 0 6px rgba(30, 215, 96, 0.18), 0 8px 20px rgba(30, 215, 96, 0.3);
 }
 
-.note-pill {
-  flex: none;
-  min-height: 36px;
-  padding: 0 12px;
-  border: 1px solid rgba(255, 200, 87, 0.45);
-  border-radius: 999px;
-  background: rgba(255, 200, 87, 0.08);
-  color: var(--gold);
-  font-size: 0.8125rem;
-  font-weight: 700;
+.play-button:hover {
+  background: #3be477;
+  color: #06140d;
 }
 
 /* Map */
@@ -259,6 +254,29 @@ button {
   padding: 24px;
   color: var(--text-soft);
   text-align: center;
+}
+
+.map-expand,
+.map-back {
+  position: absolute;
+  top: 12px;
+  z-index: 1;
+}
+
+.map-expand {
+  right: 12px;
+}
+
+.map-back {
+  left: 12px;
+  min-height: 44px;
+  padding: 0 16px 0 14px;
+  font-size: 0.9375rem;
+}
+
+.map-expand svg,
+.map-back svg {
+  color: var(--gold);
 }
 
 /* Above Google's logo, which must stay visible in the bottom-left corner. */
@@ -434,6 +452,16 @@ button {
   font-size: 0.9375rem;
 }
 
+.button-icon {
+  flex: none;
+  width: 44px;
+  min-height: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 999px;
+  box-shadow: 0 4px 14px rgba(255, 200, 87, 0.35);
+}
+
 .nav-note {
   color: var(--text-soft);
   font-size: 0.8125rem;
@@ -468,92 +496,53 @@ button {
   color: var(--cream);
 }
 
-/* Phone: stop card */
+/* Compact stop card, shown over the full-screen map on phones */
 .stop-card {
-  grid-area: card;
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding: 16px;
-  border: 1px solid rgba(255, 200, 87, 0.22);
-  border-radius: 22px;
-  background: linear-gradient(180deg, var(--pine-600) 0%, var(--pine-700) 100%);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-}
-
-.stop-card-nav {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.stop-progress {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
   gap: 6px;
+  padding: 12px 12px 14px 16px;
+  border: 1px solid rgba(255, 200, 87, 0.25);
+  border-radius: 20px;
+  background: var(--pine-700);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
 }
 
-.dots {
+.stop-card-top {
   display: flex;
-  gap: 5px;
-}
-
-.dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.2);
-}
-
-.dot-past {
-  background: rgba(255, 200, 87, 0.5);
-}
-
-.dot-current {
-  width: 16px;
-  background: var(--gold);
-}
-
-.progress {
-  width: 120px;
-  height: 6px;
-  overflow: hidden;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.2);
-}
-
-.progress-fill {
-  display: block;
-  height: 100%;
-  border-radius: 999px;
-  background: var(--gold);
+  align-items: center;
+  gap: 8px;
 }
 
 .stop-heading {
   display: flex;
+  flex: 1;
   flex-direction: column;
-  gap: 4px;
+  gap: 2px;
+  min-width: 0;
 }
 
 .stop-name {
+  overflow: hidden;
   color: var(--cream-bright);
   font-family: var(--display);
-  font-size: 1.5rem;
+  font-size: 1.1875rem;
   font-weight: 700;
-  line-height: 1.1;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.stop-actions {
-  display: flex;
-  gap: 8px;
+.stop-details {
+  color: var(--gold);
+  font-size: 0.8125rem;
+  font-weight: 700;
 }
 
-/* Desktop: stop list (hidden on phones) */
+/* Stop list: under the map on phones, beside it on desktop */
 .stop-list {
   grid-area: list;
-  display: none;
+  display: flex;
   min-height: 0;
   flex-direction: column;
   gap: 2px;
@@ -581,11 +570,6 @@ button {
 .stop-list-header .eyebrow {
   font-size: 0.8125rem;
   letter-spacing: 0.12em;
-}
-
-.hint {
-  color: var(--text-faint);
-  font-size: 0.8125rem;
 }
 
 .stop-rows {
@@ -661,75 +645,6 @@ button {
   padding: 2px 10px 12px 46px;
 }
 
-/* Playlist: pinned to the bottom of the screen on phones. */
-.playlist-bar {
-  grid-area: playlist;
-  position: sticky;
-  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin: 0 -4px calc(12px + env(safe-area-inset-bottom, 0px));
-  padding: 10px;
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  background: var(--bar);
-  backdrop-filter: blur(6px);
-}
-
-.playlist-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 0 2px;
-}
-
-.playlist-title {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--cream-bright);
-  font-size: 0.875rem;
-  font-weight: 800;
-}
-
-.playlist-icon {
-  display: grid;
-  place-items: center;
-  width: 24px;
-  height: 24px;
-  border-radius: 7px;
-  background: linear-gradient(135deg, var(--red), var(--berry));
-  color: var(--cream-bright);
-}
-
-.spotify-link {
-  color: var(--mint);
-  font-size: 0.8125rem;
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.spotify-link:hover {
-  color: var(--mint);
-  text-decoration: underline;
-}
-
-.playlist-embed {
-  display: block;
-  width: 100%;
-  border: 0;
-  border-radius: 12px;
-}
-
-.playlist-placeholder {
-  padding: 8px 2px;
-  color: var(--text-soft);
-  font-size: 0.875rem;
-}
-
 .sign-off {
   grid-area: footer;
   display: none;
@@ -740,7 +655,7 @@ button {
   text-align: center;
 }
 
-/* Sheets (the note and the directions menu): a bottom sheet on phones, a centered card on desktop. */
+/* Sheets (the directions menu): a bottom sheet on phones, a centered card on desktop. */
 .sheet {
   width: 100%;
   max-width: 100%;
@@ -793,14 +708,6 @@ button {
 
 .sheet-close:focus-visible {
   outline-color: var(--berry);
-}
-
-.note-signature {
-  margin-top: 4px;
-  color: var(--pine-ink);
-  font-family: var(--display);
-  font-size: 1.0625rem;
-  font-style: italic;
 }
 
 /* Directions menu */
@@ -897,25 +804,27 @@ button {
   .page {
     grid-template-columns: minmax(340px, 420px) minmax(0, 1fr);
     grid-template-areas:
-      'header playlist'
+      'header header'
       'list map'
       'footer footer';
     /* A fixed row height lets a long stop list scroll instead of stretching the map. */
     grid-template-rows: auto clamp(600px, calc(100dvh - 220px), 880px) auto;
     gap: 20px;
     max-width: 1240px;
+    height: auto;
     min-height: 0;
     margin: 0 auto;
     padding: 12px 32px 32px;
   }
 
-  /* The header spans both columns; the playlist sits over its right end. */
   .header {
-    grid-column: 1 / -1;
-    grid-row: 1;
     gap: 6px;
-    max-width: calc(100% - 420px);
     padding: 0;
+  }
+
+  .header-row {
+    justify-content: flex-start;
+    gap: 16px;
   }
 
   .eyebrow {
@@ -932,32 +841,14 @@ button {
     font-size: 1rem;
   }
 
-  .note-link {
-    display: inline;
-  }
-
-  .note-pill,
+  /* The map is already large on desktop, so it never goes full screen. */
+  .map-expand,
   .stop-card {
     display: none;
   }
 
-  .stop-list {
-    display: flex;
-  }
-
   .sign-off {
     display: block;
-  }
-
-  .playlist-bar {
-    grid-column: 2;
-    grid-row: 1;
-    position: static;
-    align-self: end;
-    justify-self: end;
-    width: min(100%, 400px);
-    margin: 0;
-    background: rgba(6, 20, 13, 0.85);
   }
 
   .map-frame {
@@ -999,8 +890,50 @@ button {
     font-size: 1.75rem;
   }
 
-  .note-signature {
-    font-size: 1.125rem;
+}
+
+/* Phones: the expanded map fills the screen, with the compact stop card at the bottom. */
+@media (max-width: 899px) {
+  .stop-list {
+    margin-bottom: 0;
+    padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    border-bottom: 0;
+    border-radius: 22px 22px 0 0;
+  }
+
+  .map-area-expanded {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    background: var(--pine-950);
+  }
+
+  .map-area-expanded .map-frame {
+    min-height: 0;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .map-area-expanded .map-back {
+    top: calc(12px + env(safe-area-inset-top, 0px));
+  }
+
+  .map-area-expanded .map-controls,
+  .map-area-expanded .map-status {
+    top: calc(64px + env(safe-area-inset-top, 0px));
+    bottom: auto;
+  }
+
+  .map-area-expanded .stop-card {
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    z-index: 2;
+  }
+
+  body:has(.map-area-expanded) {
+    overflow: hidden;
   }
 }
 

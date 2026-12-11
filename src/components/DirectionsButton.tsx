@@ -9,9 +9,18 @@ export interface DirectionsProps {
   onChooseApp: (house: House) => void
 }
 
-export function DirectionsButton({ house, navApp, onChooseApp, compact = false }: DirectionsProps & { compact?: boolean }) {
-  const className = compact ? 'button-primary button-compact' : 'button-primary'
-  const label = (
+interface DirectionsButtonProps extends DirectionsProps {
+  compact?: boolean
+  /** A round gold button showing only the arrow, as on the full-screen map's stop card. */
+  iconOnly?: boolean
+}
+
+export function DirectionsButton({ house, navApp, onChooseApp, compact = false, iconOnly = false }: DirectionsButtonProps) {
+  const className = iconOnly ? 'button-primary button-icon' : compact ? 'button-primary button-compact' : 'button-primary'
+  const ariaLabel = iconOnly ? `Directions to ${house.name}` : undefined
+  const label = iconOnly ? (
+    <DirectionsIcon size={18} />
+  ) : (
     <>
       <DirectionsIcon size={compact ? 16 : 18} />
       Directions
@@ -20,13 +29,13 @@ export function DirectionsButton({ house, navApp, onChooseApp, compact = false }
 
   if (navApp) {
     return (
-      <a className={className} href={navigationUrl(navApp, house)} target="_blank" rel="noreferrer">
+      <a className={className} href={navigationUrl(navApp, house)} target="_blank" rel="noreferrer" aria-label={ariaLabel}>
         {label}
       </a>
     )
   }
   return (
-    <button type="button" className={className} onClick={() => onChooseApp(house)}>
+    <button type="button" className={className} onClick={() => onChooseApp(house)} aria-label={ariaLabel}>
       {label}
     </button>
   )

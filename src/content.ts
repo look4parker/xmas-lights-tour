@@ -6,22 +6,11 @@ export const content = {
   titleAccent: 'Tour',
   tagline: 'Grab a hot chocolate, press play, and enjoy the lights.',
 
-  noteButton: 'Our note',
-  noteLink: 'Read our note',
-  noteHeading: 'Happy holidays!',
-  greeting: [
-    'This holiday season, we wanted to share one of our favorite family traditions with you.',
-    'So grab a mug of hot chocolate, press play on the playlist, and follow the map to some of the best holiday lights around.',
-    'Thank you for being such a bright spot in our family\'s year.',
-    'Wishing you a season full of warmth, laughter, and time with the people you love.',
-  ],
-  noteSignature: '— The Parker Family',
-
-  stopsHint: 'Click a stop for details',
-  playlistHeading: 'Music for the drive',
+  playButtonLabel: 'Play the holiday playlist in Spotify',
+  backToList: 'Back to list',
   signOff: 'Merry Christmas and Happy Holidays.',
 
   // The ID is the part of the playlist link after /playlist/, without anything from ? onward.
-  // Leave it empty to show a placeholder.
+  // Leave it empty to hide the play button.
   spotifyPlaylistId: '6F2tP8L4fR2CndsruNXwde',
 }

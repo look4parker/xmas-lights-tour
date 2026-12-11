@@ -1,6 +1,9 @@
 import { content } from '../content'
+import { PlayIcon } from './icons'
 
-export function Header({ onOpenNote }: { onOpenNote: () => void }) {
+export function Header() {
+  const id = content.spotifyPlaylistId
+
   return (
     <header className="header">
       <p className="eyebrow">{content.kicker}</p>
@@ -8,15 +11,20 @@ export function Header({ onOpenNote }: { onOpenNote: () => void }) {
         {content.titleLead} <span className="title-accent">{content.titleAccent}</span>
       </h1>
       <div className="header-row">
-        <p className="tagline">
-          {content.tagline}{' '}
-          <button type="button" className="note-link" onClick={onOpenNote}>
-            {content.noteLink}
-          </button>
-        </p>
-        <button type="button" className="note-pill" onClick={onOpenNote}>
-          {content.noteButton}
-        </button>
+        <p className="tagline">{content.tagline}</p>
+        {id && (
+          // A link rather than an embedded player: the Spotify app keeps playing while visitors use their maps app.
+          <a
+            className="play-button"
+            href={`https://open.spotify.com/playlist/${id}`}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={content.playButtonLabel}
+            title={content.playButtonLabel}
+          >
+            <PlayIcon size={22} />
+          </a>
+        )}
       </div>
     </header>
   )

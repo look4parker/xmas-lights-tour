@@ -1,5 +1,4 @@
 import { useEffect, useRef } from 'react'
-import { content } from '../content'
 import type { House } from '../houses'
 import type { NavApp } from '../navigation'
 import { DirectionsButton, NavAppNote } from './DirectionsButton'
@@ -13,7 +12,7 @@ interface StopListProps {
   onChooseApp: (house: House) => void
 }
 
-// Desktop layout: every stop in a list beside the map, with the selected one expanded.
+// Every stop in a list beside the map (desktop) or under it (phones), with the selected one expanded.
 export function StopList({ houses, index, onSelect, navApp, onChooseApp }: StopListProps) {
   const list = useRef<HTMLElement>(null)
 
@@ -34,7 +33,6 @@ export function StopList({ houses, index, onSelect, navApp, onChooseApp }: StopL
         <h2 id="stops-heading" className="eyebrow">
           {houses.length} stops
         </h2>
-        <span className="hint">{content.stopsHint}</span>
       </div>
       <ol className="stop-rows">
         {houses.map((house, rowIndex) => {

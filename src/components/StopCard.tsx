@@ -1,13 +1,11 @@
 import { useRef } from 'react'
 import type { House } from '../houses'
 import type { NavApp } from '../navigation'
-import { DirectionsButton, NavAppNote } from './DirectionsButton'
+import { DirectionsButton } from './DirectionsButton'
 import { ChevronLeftIcon, ChevronRightIcon } from './icons'
-import { StopTags } from './StopTags'
+import { stopDetails } from './StopTags'
 
 const SWIPE_DISTANCE = 50
-// Beyond this many stops the dots no longer fit, so a progress bar is shown instead.
-const MAX_DOTS = 12
 
 interface StopCardProps {
   houses: House[]
@@ -17,11 +15,12 @@ interface StopCardProps {
   onChooseApp: (house: House) => void
 }
 
-// Phone layout: one stop at a time, with arrows and swipe to move through the tour.
+// The compact card on the full-screen map: one stop at a time, with arrows (or a swipe) and directions.
 export function StopCard({ houses, index, onChange, navApp, onChooseApp }: StopCardProps) {
   const touchStartX = useRef<number | null>(null)
   const house = houses[index]
   const count = houses.length
+  const details = stopDetails(house)
 
   function go(step: number) {
     onChange((index + step + count) % count)
@@ -42,45 +41,23 @@ export function StopCard({ houses, index, onChange, navApp, onChooseApp }: StopC
         if (Math.abs(distance) > SWIPE_DISTANCE) go(distance < 0 ? 1 : -1)
       }}
     >
-      <div className="stop-card-nav">
-        <button type="button" className="icon-button" aria-label="Previous stop" onClick={() => go(-1)}>
-          <ChevronLeftIcon />
-        </button>
-        <div className="stop-progress">
+      <div className="stop-card-top">
+        <div className="stop-heading">
           <span className="eyebrow" aria-live="polite">
             Stop {index + 1} of {count}
           </span>
-          {count <= MAX_DOTS ? (
-            <div className="dots" aria-hidden="true">
-              {houses.map((candidate, dotIndex) => (
-                <span
-                  key={candidate.id}
-                  className={dotIndex === index ? 'dot dot-current' : dotIndex < index ? 'dot dot-past' : 'dot'}
-                />
-              ))}
-            </div>
-          ) : (
-            <div className="progress" aria-hidden="true">
-              <span className="progress-fill" style={{ width: `${((index + 1) / count) * 100}%` }} />
-            </div>
-          )}
+          <h2 className="stop-name">{house.name}</h2>
         </div>
+        <button type="button" className="icon-button" aria-label="Previous stop" onClick={() => go(-1)}>
+          <ChevronLeftIcon />
+        </button>
         <button type="button" className="icon-button" aria-label="Next stop" onClick={() => go(1)}>
           <ChevronRightIcon />
         </button>
+        <DirectionsButton house={house} navApp={navApp} onChooseApp={onChooseApp} iconOnly />
       </div>
-
-      <div className="stop-heading">
-        <h2 className="stop-name">{house.name}</h2>
-        <p className="stop-address">{house.address}</p>
-      </div>
-
-      <StopTags house={house} />
-
-      <div className="stop-actions">
-        <DirectionsButton house={house} navApp={navApp} onChooseApp={onChooseApp} />
-      </div>
-      <NavAppNote house={house} navApp={navApp} onChooseApp={onChooseApp} />
+      <p className="stop-address">{house.address}</p>
+      {details && <p className="stop-details">{details}</p>}
     </section>
   )
 }

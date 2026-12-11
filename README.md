@@ -1,6 +1,6 @@
 # Christmas Lights Tour
 
-A single-page holiday site with a greeting, a map of houses, and a Spotify playlist. Built with Vite, React and TypeScript, and hosted on Firebase Hosting.
+A single-page holiday site with a map of houses, a list of stops, and a button that opens the Spotify playlist. Built with Vite, React and TypeScript, and hosted on Firebase Hosting.
 
 ## Run locally
 
@@ -17,7 +17,7 @@ The site runs without a key, but shows a placeholder in place of the map.
 ## Update the content
 
 - **Houses:** edit `src/data/houses.json`. Stops are numbered in file order. Each stop has `music` (shown as a Light show tag) and can optionally list `lights`, `dates` and `hours`, which show as tags when present. To get coordinates, right-click a spot in Google Maps and click the numbers at the top of the menu to copy them.
-- **Title, note and headings:** edit `src/content.ts`.
+- **Title and headings:** edit `src/content.ts`.
 - **Playlist:** set `spotifyPlaylistId` in `src/content.ts`. The playlist must be public.
 
 Pushing to `main` deploys the changes.

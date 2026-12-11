@@ -59,3 +59,21 @@ export const CloseIcon = (props: IconProps) => (
     <path d="M6 6l12 12M18 6L6 18" />
   </Icon>
 )
+
+export const PlayIcon = ({ size = 20 }: IconProps) => (
+  <svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="currentColor">
+    <path d="M8 5.5v13l11-6.5z" />
+  </svg>
+)
+
+export const ExpandIcon = (props: IconProps) => (
+  <Icon {...props}>
+    <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+  </Icon>
+)
+
+export const CollapseIcon = (props: IconProps) => (
+  <Icon {...props}>
+    <path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7" />
+  </Icon>
+)
