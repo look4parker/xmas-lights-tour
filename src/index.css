@@ -220,15 +220,33 @@ button {
   place-items: center;
   width: 52px;
   height: 52px;
+  border: 2px solid var(--cream-bright);
   border-radius: 999px;
-  background: #1ed760;
-  color: #06140d;
-  box-shadow: 0 0 0 6px rgba(30, 215, 96, 0.18), 0 8px 20px rgba(30, 215, 96, 0.3);
+  background: radial-gradient(circle at 35% 30%, var(--gold-hover), var(--gold) 60%);
+  color: var(--gold-ink);
+  animation: play-glow 2.4s ease-in-out infinite;
+  transition: transform 0.15s ease;
+}
+
+/* The play triangle looks off-center when centered exactly. */
+.play-button svg {
+  margin-left: 3px;
 }
 
 .play-button:hover {
-  background: #3be477;
-  color: #06140d;
+  color: var(--gold-ink);
+  transform: scale(1.06);
+}
+
+/* A soft halo, like a glowing bulb. */
+@keyframes play-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 18px rgba(255, 200, 87, 0.55), 0 0 0 0 rgba(255, 200, 87, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 26px rgba(255, 200, 87, 0.75), 0 0 0 8px rgba(255, 200, 87, 0);
+  }
 }
 
 /* Map */
@@ -942,5 +960,10 @@ button {
   .pin-current,
   .user-dot {
     animation: none;
+  }
+
+  .play-button {
+    animation: none;
+    box-shadow: 0 0 22px rgba(255, 200, 87, 0.55);
   }
 }

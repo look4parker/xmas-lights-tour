@@ -10,6 +10,7 @@ import {
 } from '@vis.gl/react-google-maps'
 import type { House } from '../houses'
 import { useGeolocation } from '../hooks/useGeolocation'
+import { useMediaQuery } from '../hooks/useMediaQuery'
 import { content } from '../content'
 import { CloseIcon, CollapseIcon, ExpandIcon, LocateIcon } from './icons'
 
@@ -44,6 +45,8 @@ interface MapViewProps {
 function MapView({ houses, selectedIndex, onSelect, expanded, onExpandedChange }: MapViewProps) {
   const map = useMap()
   const location = useGeolocation()
+  // Matches the desktop breakpoint in index.css.
+  const isDesktop = useMediaQuery('(min-width: 900px)')
   const { position, status, message } = location
   const userLatLng = useMemo(() => (position ? { lat: position.lat, lng: position.lng } : null), [position])
   const bounds = useMemo(() => (houses.length > 0 ? getBounds(houses) : undefined), [houses])
@@ -87,7 +90,8 @@ function MapView({ houses, selectedIndex, onSelect, expanded, onExpandedChange }
         defaultCenter={bounds ? undefined : { lat: 39.8283, lng: -98.5795 }}
         defaultZoom={bounds ? undefined : 4}
         disableDefaultUI
-        zoomControl
+        // Phones pinch to zoom, so the buttons only show on desktop.
+        zoomControl={isDesktop}
         // Mid-right keeps the zoom buttons clear of the Expand button and of the stop card on the full-screen map.
         zoomControlOptions={{ position: ControlPosition.RIGHT_CENTER }}
       >
